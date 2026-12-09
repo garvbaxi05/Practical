@@ -1,74 +1,54 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 struct node
 {
     int data;
     struct node *next;
 };
+
 struct node *head = NULL;
-void insertEnd()
+
+void insert()
 {
-    struct node *newNode;
-    struct node *temp;
-    newNode = (struct node *)malloc(sizeof(struct node));
-    if (newNode == NULL)
-    {
-        printf("Memory allocation failed\n");
-        return;
-    }
-    printf("Enter element: ");
-    scanf("%d", &newNode->data);
-    newNode->next = NULL;
+    struct node *n, *t;
+
+    n = malloc(sizeof(struct node));
+    printf("Enter value: ");
+    scanf("%d", &n->data);
+    n->next = NULL;
+
     if (head == NULL)
     {
-        head = newNode;
+        head = n;
     }
     else
     {
-        temp = head;
-        while (temp->next != NULL)
+        t = head;
+        while (t->next != NULL)
         {
-            temp = temp->next;
+            t = t->next;
         }
-        temp->next = newNode;
+        t->next = n;
     }
-    printf("Element inserted successfully\n");
 }
+
 void display()
 {
-    struct node *temp = head;
-    if (head == NULL)
+    struct node *t = head;
+
+    while (t != NULL)
     {
-        printf("List is Empty\n");
+        printf("%d -> ", t->data);
+        t = t->next;
     }
-    else
-    {
-        printf("Linked list elements are:\n");
-        while (temp != NULL)
-        {
-            printf("%d -> ", temp->data);
-            temp = temp->next;
-        }
-        printf("NULL\n");
-    }
+    printf("NULL");
 }
+
 int main()
 {
-    int choice;
-    do
-    {
-        printf("\n1. Insert at End\n");
-        printf("2. Display\n");
-        printf("3. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-        switch (choice)
-        {
-            case 1: insertEnd(); break;
-            case 2: display(); break;
-            case 3: printf("Exiting...\n"); break;
-            default: printf("Invalid Choice\n");
-        }
-    } while (choice != 3);
+    insert();
+    insert();
+    display();
     return 0;
 }

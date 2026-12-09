@@ -4,68 +4,49 @@
 
 int main()
 {
-    char postfix[MAX];
-    int stack[MAX];
-    int top = -1;
-    int i, first, second, valid = 1;
+    char exp[MAX];
+    int s[MAX], top = -1, a, b;
 
-    printf("Enter postfix expression (single-digit operands): ");
-    scanf("%99s", postfix);
+    printf("Enter postfix: ");
+    scanf("%99s", exp);
 
-    for (i = 0; postfix[i] != '\0'; i++)
+    for (int i = 0; exp[i] != '\0'; i++)
     {
-        if (isdigit((unsigned char)postfix[i]))
+        char c = exp[i];
+
+        if (isdigit(c))
         {
-            stack[++top] = postfix[i] - '0';
+            s[++top] = c - '0';
         }
         else
         {
             if (top < 1)
             {
-                valid = 0;
-                break;
+                printf("Invalid expression\n");
+                return 1;
             }
 
-            second = stack[top--];
-            first = stack[top--];
+            b = s[top--];
+            a = s[top--];
 
-            if (postfix[i] == '+')
-            {
-                stack[++top] = first + second;
-            }
-            else if (postfix[i] == '-')
-            {
-                stack[++top] = first - second;
-            }
-            else if (postfix[i] == '*')
-            {
-                stack[++top] = first * second;
-            }
-            else if (postfix[i] == '/')
-            {
-                if (second == 0)
-                {
-                    valid = 0;
-                    break;
-                }
-                stack[++top] = first / second;
-            }
+            if (c == '+') s[++top] = a + b;
+            else if (c == '-') s[++top] = a - b;
+            else if (c == '*') s[++top] = a * b;
+            else if (c == '/' && b != 0) s[++top] = a / b;
             else
             {
-                valid = 0;
-                break;
+                printf("Error: Invalid operator or divide by zero\n");
+                return 1;
             }
         }
     }
 
-    if (valid && top == 0)
+    if (top != 0)
     {
-        printf("Result = %d\n", stack[top]);
-    }
-    else
-    {
-        printf("Invalid postfix expression\n");
+        printf("Invalid expression\n");
+        return 1;
     }
 
+    printf("Result = %d\n", s[top]);
     return 0;
 }

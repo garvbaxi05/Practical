@@ -1,29 +1,23 @@
 #include <stdio.h>
-#define MAX 100
 
 int main()
 {
-    char text[MAX];
-    char stack[MAX];
-    int top = -1;
-    int i;
+    char str[50], s[50];
+    int i, top = -1;
 
-    printf("Enter a string: ");
-    scanf("%99s", text);
+    printf("Enter string: ");
+    scanf("%49s", str);
 
-    // Push each character onto the stack
-    for (i = 0; text[i] != '\0'; i++)
+    for (i = 0; str[i] != '\0'; i++)
     {
-        stack[++top] = text[i];
+        s[++top] = str[i];
     }
 
-    printf("Reversed string: ");
-
-    while (top >= 0)
+    printf("Reverse: ");
+    while (top != -1)
     {
-        printf("%c", stack[top--]);
+        printf("%c", s[top--]);
     }
 
-    printf("\n");
     return 0;
 }

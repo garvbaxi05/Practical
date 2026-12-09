@@ -1,37 +1,41 @@
 #include <stdio.h>
 #define MAX 5
-int queue[MAX];
-int front = -1;
-int rear = -1;
+
+int q[MAX], front = -1, rear = -1;
+
 void enqueue()
 {
-    int value;
+    int x;
+
     if ((rear + 1) % MAX == front)
     {
-        printf("Circular Queue is Full\n");
+        printf("Full");
     }
     else
     {
-        printf("Enter element: ");
-        scanf("%d", &value);
+        printf("Enter value: ");
+        scanf("%d", &x);
+
         if (front == -1)
         {
             front = 0;
         }
+
         rear = (rear + 1) % MAX;
-        queue[rear] = value;
-        printf("Element inserted successfully\n");
+        q[rear] = x;
     }
 }
+
 void dequeue()
 {
     if (front == -1)
     {
-        printf("Circular Queue is Empty\n");
+        printf("Empty");
     }
     else
     {
-        printf("Deleted element: %d\n", queue[front]);
+        printf("Deleted: %d", q[front]);
+
         if (front == rear)
         {
             front = rear = -1;
@@ -42,44 +46,34 @@ void dequeue()
         }
     }
 }
+
 void display()
 {
     int i;
+
     if (front == -1)
     {
-        printf("Circular Queue is Empty\n");
+        printf("Empty");
     }
     else
     {
-        printf("Queue elements are:\n");
         i = front;
         while (1)
         {
-            printf("%d\n", queue[i]);
-            if (i == rear) break;
+            printf("%d ", q[i]);
+            if (i == rear)
+            {
+                break;
+            }
             i = (i + 1) % MAX;
         }
     }
 }
+
 int main()
 {
-    int choice;
-    do
-    {
-        printf("\n1. Enqueue\n");
-        printf("2. Dequeue\n");
-        printf("3. Display\n");
-        printf("4. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-        switch (choice)
-        {
-            case 1: enqueue(); break;
-            case 2: dequeue(); break;
-            case 3: display(); break;
-            case 4: printf("Exiting...\n"); break;
-            default: printf("Invalid Choice\n");
-        }
-    } while (choice != 4);
+    enqueue();
+    enqueue();
+    display();
     return 0;
 }

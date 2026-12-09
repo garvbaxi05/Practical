@@ -2,95 +2,70 @@
 #include <ctype.h>
 #define MAX 100
 
-int precedence(char symbol)
+char s[MAX];
+int top = -1;
+
+int prec(char c)
 {
-    if (symbol == '^') return 3;
-    if (symbol == '*' || symbol == '/' || symbol == '%') return 2;
-    if (symbol == '+' || symbol == '-') return 1;
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
     return 0;
 }
 
 int main()
 {
-    char infix[MAX];
-    char postfix[MAX];
-    char stack[MAX];
-    int top = -1;
-    int i, j = 0, valid = 1;
-    char symbol;
+    char in[MAX], out[MAX], c;
+    int i, j = 0;
 
-    printf("Enter infix expression: ");
-    scanf("%99s", infix);
+    printf("Enter infix: ");
+    scanf("%99s", in);
 
-    for (i = 0; infix[i] != '\0'; i++)
+    for (i = 0; in[i] != '\0'; i++)
     {
-        symbol = infix[i];
+        c = in[i];
 
-        if (symbol == '(')
+        if (isalnum(c))
         {
-            stack[++top] = symbol;
+            out[j++] = c;
         }
-        else if (symbol == ')')
+        else if (c == '(')
         {
-            while (top >= 0 && stack[top] != '(')
+            s[++top] = c;
+        }
+        else if (c == ')')
+        {
+            while (top != -1 && s[top] != '(')
             {
-                postfix[j++] = stack[top--];
+                out[j++] = s[top--];
             }
-
-            if (top < 0)
-            {
-                valid = 0;
-            }
-            else
+            if (top != -1)
             {
                 top--;
             }
         }
-        else if (symbol == '+' || symbol == '-' || symbol == '*' ||
-                 symbol == '/' || symbol == '%' || symbol == '^')
+        else if (prec(c) > 0)
         {
-            while (top >= 0 && stack[top] != '(' &&
-                   (precedence(stack[top]) > precedence(symbol) ||
-                   (precedence(stack[top]) == precedence(symbol) && symbol != '^')))
+            while (top != -1 && s[top] != '(' &&
+                   (prec(s[top]) > prec(c) ||
+                   (prec(s[top]) == prec(c) && c != '^')))
             {
-                postfix[j++] = stack[top--];
+                out[j++] = s[top--];
             }
-            stack[++top] = symbol;
+            s[++top] = c;
         }
-        else if (isalnum((unsigned char)symbol))
-        {
-            postfix[j++] = symbol;
-        }
-        else
-        {
-            valid = 0;
-        }
-
-        if (!valid) break;
     }
 
-    while (valid && top >= 0)
+    while (top != -1)
     {
-        if (stack[top] == '(')
+        if (s[top] != '(')
         {
-            valid = 0;
+            out[j++] = s[top];
         }
-        else
-        {
-            postfix[j++] = stack[top--];
-        }
+        top--;
     }
 
-    postfix[j] = '\0';
-
-    if (valid)
-    {
-        printf("Postfix expression: %s\n", postfix);
-    }
-    else
-    {
-        printf("Invalid infix expression\n");
-    }
-
+    out[j] = '\0';
+    printf("Postfix: %s\n", out);
     return 0;
 }
